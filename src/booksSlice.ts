@@ -36,10 +36,19 @@ const booksReducer= createAppSlice({
                 },
                 rejected: (state, action)=>{
                     state.error= true
-                    state.errorMessage ?? action.payload
+                    state.errorMessage ??= action.payload ?? null
                 },
                 settled: (state)=>{
                     state.loading= false
+                },
+                options: {
+                    condition: (BookName, ThunkApi)=>{
+                        const state= ThunkApi.getState() as {booksState: Data}
+                        if(!BookName){
+                            return false
+                        }
+                        return !state.booksState.loading
+                    }
                 }
             }
         )
