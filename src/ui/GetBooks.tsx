@@ -3,6 +3,7 @@ import { Button } from '@mui/material';
 import {  useAppSelector } from '../hooks';
 import { booksRus } from '../api/selector';
 import { useState } from 'react';
+import { Error } from './Error';
 export function GetBooks(){
   const books= useAppSelector((state)=> state.booksState.docs)
   const errorMessage= useAppSelector((state)=> state.booksState.errorMessage)
@@ -16,17 +17,11 @@ export function GetBooks(){
       setRus(true)
     }
   }
-  if(errorMessage){
-    return(<h1>{errorMessage}</h1>)
-  }
-    if(books && books.length > 0){
-    return(<>
-      <Button onClick={()=>{hundleClick(rus)}}>{rus ? 'книги на всех языках' : 'книиги на русском'}</Button>
-      {rusBooks && rus ? <Books books= {rusBooks}/> : <Books books= {books}/>}
-     </>
-    )
-  }
-    else{
-      return (<h2>книг не найдено...</h2>)
-    }
+  return(<div>
+    <Error message={errorMessage}/>
+    {books && books.length > 0 ? 
+    <Button onClick={()=>{hundleClick(rus)}}>{rus ? 'книги на всех языках' : 'книиги на русском'}</Button> : 
+    !errorMessage && <h2>книг не найдено...</h2>}
+    {rusBooks && rus ? <Books books= {rusBooks}/> : <Books books= {books}/>}
+  </div>)
   }
