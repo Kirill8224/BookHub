@@ -1,4 +1,5 @@
 import { searchBooks } from "./api/SearchBooks";
+import { hundleErrorMessage } from "./api/hundleErrorMessage.ts";
 import type { Data } from './types.ts'
 import { createAppSlice } from "./createAppSlices.ts";
 const initialState: Data= {
@@ -19,7 +20,7 @@ const booksReducer= createAppSlice({
                 return(res)
                     
                 } catch (error) {
-                    return(thunkApi.rejectWithValue('ошибка сервера'))
+                    return(hundleErrorMessage(thunkApi, 'ошибка сервера'))
                 }
             }, 
             {
