@@ -7,7 +7,7 @@ import { HashRouter, Routes, Route, NavLink } from 'react-router-dom'
 import { GetBooks } from './ui/GetBooks.tsx'
 
 createRoot(document.getElementById('root')!).render(
-  <HashRouter basename={'/BookHub/'}>
+  <HashRouter>
   <Provider store={stores}>
     <NavLink to={'/'}>главная</NavLink>
     <Routes>
