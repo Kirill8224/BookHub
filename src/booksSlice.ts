@@ -2,6 +2,7 @@ import { searchBooks } from "./api/SearchBooks";
 import { hundleErrorMessage } from "./api/hundleErrorMessage.ts";
 import type { Data } from './types.ts'
 import { createAppSlice } from "./createAppSlices.ts";
+import type { PayloadAction } from "@reduxjs/toolkit";
 const initialState: Data= {
     docs: [],
     q: '',
@@ -13,6 +14,10 @@ const booksReducer= createAppSlice({
     name: 'BooksSlise',
     initialState,
     reducers: (create)=>({
+        makeError: create.reducer((state, action: PayloadAction<string>)=>{
+            state.error= true
+            state.errorMessage= action.payload
+        }),
         fetchBooks: create.asyncThunk.withTypes<{rejectValue: string}>()(
             async (action: string, thunkApi)=>{
                 try {
@@ -22,7 +27,7 @@ const booksReducer= createAppSlice({
                 } catch (error) {
                     return(hundleErrorMessage(thunkApi, 'ошибка сервера'))
                 }
-            }, 
+            },
             {
                 pending: (state)=>{
                     state.loading= true
@@ -58,6 +63,7 @@ const booksReducer= createAppSlice({
 )
 
 export const fetchBooks= booksReducer.actions.fetchBooks
+export const makeError= booksReducer.actions.makeError
 export default booksReducer.reducer
  
 
